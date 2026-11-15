@@ -1,0 +1,16 @@
+{
+  "name": "realtime-call-translator",
+  "version": "1.0.0",
+  "description": "Realtime voice call translator for Chrome (MVP)",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/background.ts src/offscreen.ts --bundle --outdir=dist --format=iife --platform=browser && cp -r public/* dist/",
+    "build:win": "esbuild src/background.ts src/offscreen.ts --bundle --outdir=dist --format=iife --platform=browser && xcopy /E /I /Y public dist",
+    "watch": "esbuild src/background.ts src/offscreen.ts --bundle --outdir=dist --format=iife --platform=browser --watch"
+  },
+  "devDependencies": {
+    "esbuild": "^0.20.0",
+    "typescript": "^5.0.0",
+    "@types/chrome": "^0.0.260"
+  }
+}
